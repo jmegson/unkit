@@ -117,12 +117,10 @@
       background: var(--paper);
     }
 
-    .mini-flavor img {
-      width: 100%;
-      height: 150px;
-      display: block;
-      object-fit: cover;
-    }
+    .mini-swatch { height: 72px; }
+    .mini-swatch.adobo { background: #B8492F; }
+    .mini-swatch.caesar { background: #E3B23C; }
+    .mini-swatch.lemony { background: #4F7F3A; }
 
     .mini-flavor div {
       padding: 12px;
@@ -211,9 +209,7 @@
         grid-template-columns: 1fr;
       }
 
-      .mini-flavor img {
-        height: 220px;
-      }
+      .mini-swatch { height: 40px; }
     }
   </style>
 </head>
@@ -236,10 +232,10 @@
       <section class="checkout-card">
         <div class="checkout-step">Fully refundable preorder</div>
 
-                <h1>Your first Unkit box</h1>
+                <h1>Reserve your first box</h1>
 
         <p class="lede">
-          9 salad kits: dressing, crunch, cheese and toppings. You bring the greens.
+          9 lunches: dressing, crunch, cheese and pickled veg in every kit. You bring the greens.
         </p>
 
         <div class="checkout-highlight">
@@ -252,26 +248,26 @@
 
         <div class="mini-flavor-grid">
           <article class="mini-flavor">
-            <img src="/images/adobo.png" alt="Smoky Adobo Lime salad">
+            <div class="mini-swatch adobo"></div>
             <div>
               <h3>Smoky Adobo Lime</h3>
-              <p>Smoky, bright, crunchy.</p>
+              <p>Smoky, bright and crunchy.</p>
             </div>
           </article>
 
           <article class="mini-flavor">
-            <img src="/images/ceasar.png" alt="Spicy Caesar Crunch salad">
+            <div class="mini-swatch caesar"></div>
             <div>
               <h3>Spicy Caesar Crunch</h3>
-              <p>Creamy, savory, a little heat.</p>
+              <p>Creamy and savory, with a little heat.</p>
             </div>
           </article>
 
           <article class="mini-flavor">
-            <img src="/images/lemony.png" alt="Lemony Basil Parm salad">
+            <div class="mini-swatch lemony"></div>
             <div>
               <h3>Lemony Basil Parm</h3>
-              <p>Zippy, salty, fresh.</p>
+              <p>Zippy, salty and fresh.</p>
             </div>
           </article>
         </div>
@@ -279,7 +275,7 @@
         <a class="button primary full-width" data-reserve href="#">Reserve my box · $89</a>
 
         <p class="microcopy">
-          Secure checkout with Stripe. Fully refundable any time before your box ships.
+          Free shipping · No subscription · Full refund any time before it ships<br>Secure checkout with Stripe
         </p>
       </section>
 
