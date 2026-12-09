@@ -470,7 +470,7 @@ h3 {
 .compare thead th { border-top: 0; color: var(--green); font-weight: 850; }
 .compare td:first-child { text-align: left; color: var(--ink); font-weight: 650; }
 .compare .us { background: #E7F6DA; color: var(--green); font-weight: 900; }
-.flavor-block { border-radius: 30px; padding: 28px; min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; color: #fff; }
+.flavor-block { border-radius: 30px; padding: 28px; min-height: 200px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; color: #fff; }
 .flavor-block h3 { color: inherit; font-size: 1.8rem; margin-bottom: 6px; }
 .flavor-block p { margin: 0; opacity: 0.92; font-size: 1.05rem; }
 .flavor-count { margin-bottom: auto; font-weight: 850; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
@@ -484,7 +484,7 @@ h3 {
 .final-cta .button.primary { background: var(--lettuce); color: var(--green); }
 .sticky-cta { display: none; }
 @media (max-width: 760px) {
-  .flavor-block { min-height: 200px; }
+  .flavor-block { min-height: 120px; }
   .compare th, .compare td { padding: 10px 6px; font-size: 0.85rem; }
   .sticky-cta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; }
   body { padding-bottom: 76px; }
