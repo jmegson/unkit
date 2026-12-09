@@ -15,6 +15,8 @@
   <title>Checkout | Unkit</title>
   <meta name="description" content="Reserve your first Unkit box." />
   <link rel="stylesheet" href="/style.css" />
+  <script src="/js/config.js"></script>
+  <script src="/js/track.js"></script>
 
   <style>
     .checkout-page {
@@ -255,7 +257,7 @@
     </a>
 
     <nav class="nav-right">
-      <a class="nav-link" href="/about/">About</a>
+      <a class="nav-link" href="/#faq">FAQ</a>
       <a class="nav-cta" href="/">Home</a>
     </nav>
   </header>
@@ -264,20 +266,20 @@
     <div class="checkout-shell">
 
       <section class="checkout-card">
-        <div class="checkout-step">Checkout · Step 1 of 2</div>
+        <div class="checkout-step">Fully refundable preorder</div>
 
         <p class="eyebrow">First drop reservation</p>
 
         <h1>Your first Unkit box</h1>
 
         <p class="lede">
-          9 chef-curated salad upgrade kits. Just add your greens and protein.
+          9 chef-built salad kits: dressing, crunch, cheese and toppings. You bring the greens.
         </p>
 
         <div class="checkout-highlight">
           <div>
             <strong>Mixed box of 9 kits</strong>
-            <span>Includes all 3 first-drop flavors</span>
+            <span>3 each of all 3 first-drop flavors · about $9.90 a lunch</span>
           </div>
           <div class="price">$89</div>
         </div>
@@ -308,58 +310,18 @@
           </article>
         </div>
 
-        <form
-          class="email-form"
-          action="https://docs.google.com/forms/d/1g7FfUKQskQSzwh98yITPn-wx_uLFiZjg5kCd4B5UAe0/formResponse"
-          method="POST"
-          target="hidden_iframe"
-        >
-          <label for="email">Email address</label>
-          <input
-            id="email"
-            name="entry.246314524"
-            type="email"
-            placeholder="you@example.com"
-            required
-          />
-
-          <label for="zip">Shipping zip code</label>
-          <input
-            id="zip"
-            name="entry.1203724520"
-            type="text"
-            inputmode="numeric"
-            placeholder="03766"
-            required
-          />
-
-          <label for="note">Flavor preference or note</label>
-          <textarea
-            id="note"
-            name="entry.153078435"
-            rows="3"
-            placeholder="Optional: extra spicy, no heat, love Caesar, etc."
-          ></textarea>
-
-          <button class="button primary full-width" type="submit">
-            Continue
-          </button>
-        </form>
-
-        <iframe name="hidden_iframe" style="display:none;"></iframe>
+        <a class="button primary full-width" data-reserve href="#">Reserve my box · $89</a>
 
         <p class="microcopy">
-          Next step: complete the quick survey to lock in early access pricing.
+          Secure checkout with Stripe. Fully refundable any time before your box ships.
         </p>
       </section>
 
       <aside class="summary-card">
         <div class="summary-title">
           <p class="eyebrow">Order summary</p>
-          <h2>Early access pricing</h2>
-          <p>
-            Complete the 2-minute survey on the next page to lock in your first-drop discount.
-          </p>
+          <h2>First-drop box</h2>
+          <p>Ships <span data-ship></span>. We'll email you before it goes out.</p>
         </div>
 
         <div class="summary-row">
@@ -372,18 +334,13 @@
           <strong>Free</strong>
         </div>
 
-        <div class="summary-row discount-row">
-          <span>Survey discount</span>
-          <strong>−$18.00</strong>
-        </div>
-
         <div class="summary-row total">
-          <span>First-box price</span>
-          <strong>$71.00</strong>
+          <span>Total today</span>
+          <strong>$89.00</strong>
         </div>
 
         <p class="summary-note">
-          You’re a step ahead. This early access price is only available to our first signups who complete the survey after checkout.
+          <strong>Change your mind?</strong> Reply to your confirmation email any time before your box ships and we'll refund you in full. No subscription, no recurring charges.
         </p>
       </aside>
 
@@ -392,16 +349,8 @@
 
   <footer class="site-footer">
     <span>© Unkit</span>
-    <a href="/about/" class="footer-button">Why we built this</a>
+    <a href="/" class="footer-button">Back to home</a>
     <span>Level up your lettuce.</span>
   </footer>
-
-  <script>
-    document.querySelector(".email-form").addEventListener("submit", function () {
-      setTimeout(function () {
-        window.location.href = "/thanks/";
-      }, 800);
-    });
-  </script>
 </body>
 </html>
