@@ -33,7 +33,7 @@
   }
 
   .post-hero,
-  .discount-card,
+  .next-card,
   .capture-card-mini {
     background: rgba(255, 252, 245, 0.94);
     border: 1px solid var(--line);
@@ -66,12 +66,6 @@
     border: 1px solid rgba(233, 162, 74, 0.28);
   }
 
-  .eyebrow-pill.secondary {
-    background: #F1E9F5;
-    color: #7C5C8D;
-    text-transform: none;
-    letter-spacing: 0;
-  }
 
   .post-hero h1 {
     margin: 0;
@@ -109,37 +103,25 @@
     line-height: 1.5;
   }
 
-  .survey-actions {
+  .next-actions {
     margin-top: 30px;
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
   }
 
-  .survey-cta,
-  .home-cta {
-    border-radius: 999px;
-    padding: 16px 24px;
-    font-weight: 850;
-  }
-
-  .cta-note {
-    margin-top: 12px;
-    color: var(--muted);
-    font-size: 0.94rem;
-  }
 
   .side-stack {
     display: grid;
     gap: 18px;
   }
 
-  .discount-card,
+  .next-card,
   .capture-card-mini {
     padding: 26px;
   }
 
-  .discount-card h2,
+  .next-card h2,
   .capture-card-mini h2 {
     margin: 0;
     color: var(--green);
@@ -147,46 +129,10 @@
     letter-spacing: -0.03em;
   }
 
-  .discount-card p,
+  .next-card p,
   .capture-card-mini p {
     color: var(--muted);
     line-height: 1.48;
-  }
-
-  .price-math {
-    margin-top: 18px;
-    display: grid;
-    gap: 10px;
-  }
-
-  .math-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .math-row .amount {
-    font-weight: 850;
-    color: var(--green);
-    white-space: nowrap;
-  }
-
-  .math-row.discount .amount {
-    color: #7C5C8D;
-  }
-
-  .math-row.total {
-    margin-top: 4px;
-    padding: 14px;
-    border-radius: 16px;
-    border: 1px solid rgba(143, 211, 106, 0.34);
-    background: rgba(143, 211, 106, 0.13);
-  }
-
-  .math-row.total .amount {
-    font-size: 1.3rem;
   }
 
   .value-list {
@@ -220,7 +166,7 @@
       grid-template-columns: 1fr;
     }
 
-    .survey-actions .button {
+    .next-actions .button {
       width: 100%;
       justify-content: center;
       text-align: center;
@@ -247,24 +193,21 @@
         <h1 id="post-checkout-title">Your box is reserved.</h1>
 
         <p class="lede">
-          Thanks for being in the first drop. Your box of 9 kits ships <span data-ship></span>, and a receipt is on its way to your inbox.
+          Thanks! Your box of 9 kits ships <span data-ship></span>. Your receipt is on its way.
         </p>
 
         <div class="reassurance-box">
           <strong>Fully refundable until it ships</strong>
-          <p>Reply to your confirmation email any time before shipping and we'll refund you in full.</p>
+          <p>Reply to your confirmation email before it ships for a full refund.</p>
         </div>
 
-        <div class="survey-actions">
-          <a class="button primary survey-cta" href="https://g9q1rconr5t.typeform.com/to/cTQdgtQg">
-            Help pick the next flavors (2 min)
-          </a>
-          <a class="button secondary home-cta" href="/">Back to home</a>
+        <div class="next-actions">
+          <a class="button secondary" href="/">Back to home</a>
         </div>
       </section>
 
       <aside class="side-stack" aria-label="What happens next">
-        <section class="discount-card">
+        <section class="next-card">
           <h2>What happens next</h2>
           <ul class="value-list">
             <li><span>1</span><div>You get a receipt from Stripe now.</div></li>
@@ -275,7 +218,7 @@
 
         <section class="capture-card-mini">
           <h2>Follow along</h2>
-          <p>First drop updates and recipes.</p>
+          <p>Updates and recipes.</p>
           <a class="button primary full-width" href="https://instagram.com/unkitbox" target="_blank" rel="noopener">Follow on Instagram</a>
         </section>
       </aside>
