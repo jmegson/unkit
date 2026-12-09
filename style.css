@@ -405,3 +405,56 @@ h3 {
     text-align: center;
   }
 }
+
+/* PREORDER TEST ADDITIONS */
+.announce {
+  background: var(--green);
+  color: var(--cream);
+  text-align: center;
+  font-weight: 750;
+  font-size: 0.9rem;
+  padding: 10px 16px;
+}
+.hero-fine { margin-top: 14px; color: var(--muted); font-size: 0.95rem; }
+.reasons, .faq {
+  width: min(1120px, calc(100% - 32px));
+  margin: 56px auto;
+}
+.reasons h2, .faq h2 { color: var(--green); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; }
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.reasons-grid article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 22px;
+}
+.reasons-grid h3 { color: var(--green); margin-bottom: 8px; }
+.reasons-grid p { color: #48685A; line-height: 1.45; margin: 0; }
+.box-offer {
+  text-align: left;
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 20px 24px;
+}
+.box-offer strong { display: block; color: var(--green); font-size: 1.2rem; }
+.box-offer span { color: #48685A; }
+.faq details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.faq summary { cursor: pointer; font-weight: 800; color: var(--green); font-size: 1.1rem; }
+.faq details p { color: #48685A; line-height: 1.5; margin: 10px 0 0; }
+@media (max-width: 760px) {
+  .reasons-grid { grid-template-columns: 1fr; }
+}
