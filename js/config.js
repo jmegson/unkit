@@ -7,6 +7,6 @@ window.UNKIT = {
   // Meta Pixel ID (Events Manager > Data sources). Leave "" to disable.
   META_PIXEL_ID: "1844407480221777",
   // Shown next to every Reserve button, e.g. "late February 2027".
-  SHIP_WINDOW: "soon", // replace with a real window, e.g. "late February 2027"
+  SHIP_WINDOW: "by early March 2027",
   PRICE: 89
 };
