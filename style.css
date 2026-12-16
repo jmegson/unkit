@@ -504,3 +504,7 @@ h3 {
 .promise .promise-fine { color: var(--muted); font-size: 0.95rem; margin: 0; }
 @media (max-width: 860px) { .steps-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
+
+/* Hero photo always fills its card */
+.bowl-image img.product-image { min-height: 500px; object-fit: cover; object-position: center; }
+@media (max-width: 760px) { .bowl-image img.product-image { min-height: 340px; } }
