@@ -19,13 +19,14 @@
   <script src="/js/track.js"></script>
 </head>
 <body>
-  <div class="announce">Free shipping · Fully refundable</div>
+  <div class="announce">Ships <span data-ship></span> · Free shipping · Full refund until it ships</div>
 
   <header class="site-header">
     <a class="brand" href="/" aria-label="Unkit home">
       <img src="/images/unkit-logo-full.png" alt="Unkit" class="brand-logo">
     </a>
     <div class="nav-right">
+      <a class="nav-link" href="#how-it-works">How it works</a>
       <a class="nav-link" href="#faq">FAQ</a>
       <a class="nav-cta" href="/build/">Reserve your box</a>
     </div>
@@ -40,15 +41,17 @@
           data-v-sad="Your greens deserve better."
           data-v-crunch="All the good parts. None of the soggy."
         >Craveable salads, delivered.</h1>
-        <p class="hero-subhead">Everything but the greens. Toss, top, eat in 2 minutes.</p>
+        <p class="hero-subhead">Dressing, crunch, cheese and pickled veg. You add the greens. Lunch in 2 minutes.</p>
         <div class="cta-row">
           <a class="button primary" href="/build/">Reserve my box · $89</a>
         </div>
         <ul class="trust-row">
-          <li>$9.90 a lunch</li>
+          <li>Ships <span data-ship></span></li>
           <li>Free shipping</li>
-          <li>Refundable</li>
+          <li>Full refund until it ships</li>
+          <li>No subscription</li>
         </ul>
+        <p class="hero-credit">Created by a former grocery salad-kit developer.</p>
       </div>
 
       <div class="hero-card" aria-label="Product preview">
@@ -60,37 +63,70 @@
       </div>
     </section>
 
+    <section class="steps" id="how-it-works">
+      <h2>How it works</h2>
+      <ol class="steps-grid">
+        <li><span class="number">01</span><h3>Reserve your box</h3><p>$89 for 9 kits. Change your mind? Full refund until it ships.</p></li>
+        <li><span class="number">02</span><h3>We ship it free</h3><p>Your box ships <span data-ship></span>. We'll email you tracking.</p></li>
+        <li><span class="number">03</span><h3>Grab your greens</h3><p>Any greens, grains or roasted veg you already have.</p></li>
+        <li><span class="number">04</span><h3>Toss, top, eat</h3><p>Dressing, then crunch and cheese. Lunch in 2 minutes.</p></li>
+      </ol>
+    </section>
+
     <section class="reasons">
+      <h2>6 reasons to give Unkit a try</h2>
       <div class="reasons-grid">
-        <article><h3>Never soggy</h3><p>Every part packed separately.</p></article>
-        <article><h3>2 minutes</h3><p>No chopping, no cooking.</p></article>
-        <article><h3>Half the price of takeout</h3><p>$9.90 vs. $17.</p></article>
+        <article><span class="number">01</span><h3>Never soggy</h3><p>Every part is packed separately until you toss.</p></article>
+        <article><span class="number">02</span><h3>Ready in 2 minutes</h3><p>No chopping, no cooking, no recipe.</p></article>
+        <article><span class="number">03</span><h3>Half the price of takeout</h3><p>$9.90 a lunch vs. $17 at the salad counter.</p></article>
+        <article><span class="number">04</span><h3>Made by a salad-kit pro</h3><p>Developed by someone who used to make grocery salad kits.</p></article>
+        <article><span class="number">05</span><h3>Zero risk</h3><p>Full refund any time before it ships. No subscription.</p></article>
+        <article><span class="number">06</span><h3>Free shipping</h3><p>To your door anywhere in the continental US.</p></article>
       </div>
     </section>
 
     <section class="flavor-section" id="flavors">
       <div class="flavor-inner">
         <div class="section-heading">
-          <h2>9 kits. 3 flavors.</h2>
+          <h2>What's in the box</h2>
+          <p class="section-sub">9 kits: 3 of each flavor. Every kit has dressing, crunch, cheese and pickled veg.</p>
         </div>
         <div class="flavor-grid">
-          <article class="flavor-block adobo"><h3>Smoky Adobo Lime</h3></article>
-          <article class="flavor-block caesar"><h3>Spicy Caesar Crunch</h3></article>
-          <article class="flavor-block lemony"><h3>Lemony Basil Parm</h3></article>
+          <article class="flavor-block adobo"><span class="flavor-count">3 kits</span><h3>Smoky Adobo Lime</h3></article>
+          <article class="flavor-block caesar"><span class="flavor-count">3 kits</span><h3>Spicy Caesar Crunch</h3></article>
+          <article class="flavor-block lemony"><span class="flavor-count">3 kits</span><h3>Lemony Basil Parm</h3></article>
         </div>
-        <p class="kit-contents">Dressing · crunch · cheese · pickled veg</p>
+        <div class="box-offer">
+          <div>
+            <strong>First box · 9 kits · $89</strong>
+            <span>Ships <span data-ship></span> · Free shipping · Full refund until it ships</span>
+          </div>
+          <a class="button primary" href="/build/">Reserve my box</a>
+        </div>
       </div>
+    </section>
+
+    <section class="promise">
+      <h2>Our promise</h2>
+      <p>If you change your mind before your box ships, email us and we'll refund every cent. No questions, no forms.</p>
+      <p class="promise-fine">Questions? <a href="mailto:hello@unkit.co">hello@unkit.co</a> · <a href="tel:+18029092923">(802) 909-2923</a><br>Secure checkout by Stripe · No subscription · One charge of $89</p>
     </section>
 
     <section class="faq" id="faq">
       <h2>Questions</h2>
-      <details><summary>Can I get a refund?</summary><p>Yes, any time before it ships.</p></details>
+      <details><summary>When does my box ship?</summary><p>It ships <span data-ship></span>. We'll email you tracking when it goes out.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Yes, a full refund any time before it ships. Email <a href="mailto:hello@unkit.co">hello@unkit.co</a>.</p></details>
+      <details><summary>Why pay now?</summary><p>This is our first batch. Preordering reserves your box, and you can still cancel for a full refund until it ships.</p></details>
       <details><summary>Is it a subscription?</summary><p>No. One box, one charge.</p></details>
-      <details><summary>When does it ship?</summary><p><span data-ship></span>.</p></details>
+      <details><summary>What do I add?</summary><p>Greens, or grains, pasta or roasted veg. Protein is optional.</p></details>
+      <details><summary>How long do kits last?</summary><p>Dressing and crunch keep in the pantry. Cheese and pickled veg go in the fridge when your box arrives.</p></details>
+      <details><summary>How do I reach you?</summary><p><a href="mailto:hello@unkit.co">hello@unkit.co</a> · <a href="tel:+18029092923">(802) 909-2923</a>.</p></details>
+      <details><summary>Where do you ship?</summary><p>Anywhere in the continental US, free.</p></details>
     </section>
 
     <section class="final-cta">
       <h2>Your first box: $89.</h2>
+      <p>Ships <span data-ship></span>. Full refund until it does.</p>
       <a class="button primary" href="/build/">Reserve my box</a>
     </section>
   </main>
@@ -100,7 +136,7 @@
   <footer class="site-footer">
     <span>© Unkit</span>
     <a href="/build/" class="footer-button">Reserve your first box</a>
-    <span><a href="/about/">About</a></span>
+    <span><a href="mailto:hello@unkit.co">hello@unkit.co</a> · <a href="tel:+18029092923">(802) 909-2923</a> · <a href="/about/">About</a></span>
   </footer>
 </body>
 </html>
