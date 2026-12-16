@@ -32,7 +32,7 @@
     function finish() { if (!called) { called = true; if (done) done(); } }
     if (window.gtag) {
       gtag("event", GA4_NAMES[name] || name, Object.assign({}, data, {
-        transport_type: "beacon", event_callback: finish
+        event_callback: finish
       }));
     }
     setTimeout(finish, window.gtag ? 600 : 0);
