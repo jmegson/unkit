@@ -20,10 +20,22 @@
     fbq("track", "PageView");
   }
 
-  function track(name, data) {
+  // GA4 recommended names, so GA4 fills its funnel and revenue reports.
+  var GA4_NAMES = { ViewContent: "view_item", InitiateCheckout: "begin_checkout", Purchase: "purchase" };
+
+  // done() runs once GA4 has sent the event (or after 600ms), so a click that
+  // leaves the page does not drop the GA4 hit. The pixel sends immediately.
+  function track(name, data, done) {
     data = Object.assign({ variant: variant }, data || {});
     if (window.fbq) fbq("track", name, data);
-    if (window.gtag) gtag("event", name, data);
+    var called = false;
+    function finish() { if (!called) { called = true; if (done) done(); } }
+    if (window.gtag) {
+      gtag("event", GA4_NAMES[name] || name, Object.assign({}, data, {
+        event_callback: finish
+      }));
+    }
+    setTimeout(finish, window.gtag ? 600 : 0);
   }
   window.unkitTrack = track;
 
@@ -39,23 +51,42 @@
 
     // Reserve buttons go to Stripe, tagged with the ad angle.
     document.querySelectorAll("[data-reserve]").forEach(function (el) {
+      // client_reference_id = angle + ad (utm_content), so each Stripe payment
+      // can be tied to the ad that drove it. Stripe allows [A-Za-z0-9_-], 200 max.
+      var ref = [variant, sessionStorage.getItem("unkit_utm_content") || ""]
+        .join("__").replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 200);
       var url = new URL(C.STRIPE_LINK);
-      url.searchParams.set("client_reference_id", variant);
+      url.searchParams.set("client_reference_id", ref);
       el.href = url.toString();
-      el.addEventListener("click", function () {
-        track("InitiateCheckout", { value: C.PRICE, currency: "USD" });
+      el.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) {
+          track("InitiateCheckout", { value: C.PRICE, currency: "USD" });
+          return;
+        }
+        e.preventDefault();
+        var href = el.href;
+        track("InitiateCheckout", { value: C.PRICE, currency: "USD" }, function () {
+          location.href = href;
+        });
       });
     });
 
     // "Get your box" links into /build/ count as the first funnel step.
     document.querySelectorAll("a[href='/build/']").forEach(function (el) {
-      el.addEventListener("click", function () { track("ViewContent", { content_name: "box" }); });
+      el.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) { track("ViewContent", { content_name: "box" }); return; }
+        e.preventDefault();
+        track("ViewContent", { content_name: "box" }, function () { location.href = el.href; });
+      });
     });
 
     if (location.pathname.indexOf("/thanks") === 0 && params.get("paid") === "1"
         && !sessionStorage.getItem("unkit_purchased")) {
       sessionStorage.setItem("unkit_purchased", "1");
-      track("Purchase", { value: C.PRICE, currency: "USD" });
+      track("Purchase", {
+        value: C.PRICE, currency: "USD",
+        transaction_id: params.get("session_id") || undefined
+      });
     }
   });
 })();
