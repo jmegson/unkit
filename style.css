@@ -621,3 +621,4 @@ figcaption, .concept-tag { font-size: 0.8rem; color: var(--muted); margin-top: 8
 .v-flavor-row { align-items: start; }
 @media (max-width: 760px) { .mini-flavor-grid, .mini-flavor-grid.after-cta { grid-template-columns: 1fr 1fr !important; gap: 10px; } .mini-swatch { height: 40px !important; } }
 @media (max-width: 760px) { .v-flavors .flavor-grid.four { grid-template-columns: 1fr 1fr; padding: 0 16px; gap: 10px; } .v-flavors .flavor-block { min-height: 150px; padding: 16px; } .v-flavors .flavor-block h3 { font-size: 1.15rem; } }
+.v-how figure.concept { background: #EEE4D9; }
