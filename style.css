@@ -626,3 +626,4 @@ figcaption, .concept-tag { font-size: 0.8rem; color: var(--muted); margin-top: 8
 /* speed pass: width/height attrs reserve space; keep CSS sizing */
 .v-hero-photo img, .v-how figure.concept img, .v-final-art img { height: auto; }
 picture { display: block; } picture > img { display: block; }
+.questions-note { margin: 20px 0 0; font-size: 1.05rem; color: #48685A; } .questions-note a { color: var(--green); font-weight: 800; }
