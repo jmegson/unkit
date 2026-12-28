@@ -29,8 +29,8 @@
     <g fill="#F0E3B8"><circle cx="780" cy="160" r="9"/><circle cx="812" cy="150" r="8"/><circle cx="842" cy="168" r="9"/><circle cx="795" cy="200" r="8"/><circle cx="828" cy="208" r="9"/><circle cx="782" cy="245" r="9"/><circle cx="818" cy="250" r="8"/><circle cx="848" cy="236" r="8"/><circle cx="800" cy="290" r="9"/><circle cx="835" cy="296" r="9"/></g>
     <!-- labels -->
     <g font-size="20" font-weight="700" fill="#1F4D3A">
-      <text x="329" y="380">Oil</text><text x="414" y="380">Vinegar</text><text x="525" y="380">Crunch</text><text x="665" y="380">Toppings</text><text x="810" y="380">Cheese</text>
+      <text x="329" y="380">Olive oil</text><text x="414" y="406">Lemon vinegar</text><text x="525" y="380">Crunch</text><text x="665" y="406">Pickled veg</text><text x="810" y="380">Parmesan</text>
     </g>
-    <text x="145" y="400" font-size="18" fill="#65776D">One kit</text>
+    <text x="145" y="400" font-size="18" fill="#65776D">One kit, shown: Spicy Caesar</text>
   </g>
 </svg>

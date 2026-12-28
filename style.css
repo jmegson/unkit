@@ -615,7 +615,7 @@ figcaption, .concept-tag { font-size: 0.8rem; color: var(--muted); margin-top: 8
 .v-final-art figcaption { color: #CFE6C2; }
 .v-ingr { margin: 6px 0 0; font-size: 0.85rem; line-height: 1.35; color: #48685A; }
 .draft-flag { outline: 2px dashed #E2B13C; outline-offset: 3px; }
-.draft-flag::after { content: " (unconfirmed)"; color: #B07A0A; font-weight: 700; }
+.draft-flag::after { content: " (draft)"; color: #B07A0A; font-weight: 700; }
 @media (max-width: 760px) { .v-final { grid-template-columns: 1fr; } .v-final-art { padding: 16px 16px 0; } .v-final div { padding-top: 12px; } }
 .v-final .button.primary { background: var(--lettuce); color: var(--green); box-shadow: none; }
 .v-flavor-row { align-items: start; }
