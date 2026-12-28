@@ -634,3 +634,4 @@ picture { display: block; } picture > img { display: block; }
 /* KIT CLARITY PASS */
 .sticky-cta.is-hidden { visibility: hidden; }
 .checkout-kit img { display: block; width: 100%; max-width: 320px; height: auto; border-radius: 18px; margin: 0 0 14px; }
+.checkout-serves { display: block; margin-top: 6px; }
