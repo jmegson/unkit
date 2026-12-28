@@ -6,4 +6,4 @@ All from Unsplash, under the Unsplash License (free for commercial use, no attri
 
 ../kit-concept*.jpg are crops of Unkit's own packaging design.
 - stock/hero-figs.jpg: Mads Eneqvist, https://images.unsplash.com/photo-1623489254660-db5b367881d9
-- Chickpeas and parmesan inside ../kit-concept*.jpg: Deryn Macey (photo-1515543904379-3d757afe72e4) and Louis Hansel (photo-1584450086321-06632ca7faa7), Unsplash License
+- Chickpeas and parmesan inside ../kit-concept*.jpg: Mustafa akın (photo-1705925438840-86614d4f7155) and Louis Hansel (photo-1584450086321-06632ca7faa7), Unsplash License
