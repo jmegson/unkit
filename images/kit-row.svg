@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-label="Illustration: an Unkit kit pouch with its packets laid out in a row">
+  <rect width="900" height="460" fill="#EDE8E1"/>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <!-- pouch -->
+    <rect x="30" y="60" width="230" height="300" rx="12" fill="#E3D3B6"/>
+    <rect x="30" y="60" width="230" height="30" rx="12" fill="#D6C29F"/>
+    <text x="145" y="160" font-weight="900" font-size="54" fill="#1F4D3A" letter-spacing="-2">unkit</text>
+    <path d="M145 245 c-26 -34 -6 -68 0 -74 c 6 6 26 40 0 74 z" fill="#4F7F3A"/>
+    <path d="M145 245 L145 180" stroke="#E3D3B6" stroke-width="3"/>
+    <rect x="30" y="280" width="230" height="56" fill="#1F4D3A"/>
+    <text x="145" y="315" font-weight="800" font-size="18" fill="#fff">Spicy Caesar Crunch</text>
+    <!-- oil -->
+    <rect x="300" y="90" width="58" height="250" rx="8" fill="#D7B13A"/>
+    <rect x="300" y="90" width="58" height="16" fill="#F2E3AE"/><rect x="300" y="324" width="58" height="16" fill="#F2E3AE"/>
+    <!-- vinegar -->
+    <rect x="385" y="90" width="58" height="250" rx="8" fill="#EFEBCF"/>
+    <rect x="385" y="90" width="58" height="16" fill="#FBF8EA"/><rect x="385" y="324" width="58" height="16" fill="#FBF8EA"/>
+    <!-- crunch -->
+    <rect x="470" y="110" width="110" height="230" rx="8" fill="#C79C6B"/>
+    <rect x="488" y="210" width="74" height="100" rx="6" fill="#E9D3A5"/>
+    <g fill="#B07A3A"><circle cx="505" cy="232" r="9"/><circle cx="530" cy="240" r="9"/><circle cx="548" cy="226" r="9"/><circle cx="510" cy="262" r="9"/><circle cx="537" cy="270" r="9"/><circle cx="520" cy="292" r="9"/><circle cx="548" cy="292" r="9"/></g>
+    <rect x="490" y="140" width="70" height="9" rx="4" fill="#1F4D3A"/><rect x="498" y="158" width="54" height="7" rx="3" fill="#1F4D3A" opacity=".55"/>
+    <!-- toppings -->
+    <rect x="605" y="110" width="120" height="230" rx="8" fill="#F7F2E6" stroke="#DCD4C4" stroke-width="2"/>
+    <g fill="#E58A3A"><rect x="625" y="150" width="34" height="8" rx="4" transform="rotate(-20 642 154)"/><rect x="665" y="190" width="38" height="8" rx="4" transform="rotate(25 684 194)"/><rect x="630" y="240" width="36" height="8" rx="4" transform="rotate(10 648 244)"/><rect x="670" y="280" width="34" height="8" rx="4" transform="rotate(-30 687 284)"/></g>
+    <g fill="#B79BD1"><rect x="650" y="215" width="40" height="8" rx="4" transform="rotate(-10 670 219)"/><rect x="622" y="295" width="34" height="8" rx="4" transform="rotate(15 639 299)"/></g>
+    <!-- cheese -->
+    <rect x="750" y="110" width="120" height="230" rx="8" fill="#FBF8EE" stroke="#DCD4C4" stroke-width="2"/>
+    <g fill="#F0E3B8"><circle cx="780" cy="160" r="9"/><circle cx="812" cy="150" r="8"/><circle cx="842" cy="168" r="9"/><circle cx="795" cy="200" r="8"/><circle cx="828" cy="208" r="9"/><circle cx="782" cy="245" r="9"/><circle cx="818" cy="250" r="8"/><circle cx="848" cy="236" r="8"/><circle cx="800" cy="290" r="9"/><circle cx="835" cy="296" r="9"/></g>
+    <!-- labels -->
+    <g font-size="20" font-weight="700" fill="#1F4D3A">
+      <text x="329" y="380">Oil</text><text x="414" y="380">Vinegar</text><text x="525" y="380">Crunch</text><text x="665" y="380">Toppings</text><text x="810" y="380">Cheese</text>
+    </g>
+    <text x="145" y="400" font-size="18" fill="#65776D">One kit</text>
+  </g>
+</svg>
