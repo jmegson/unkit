@@ -105,7 +105,7 @@
 
     .mini-flavor-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       margin-bottom: 30px;
     }
@@ -121,6 +121,7 @@
     .mini-swatch.adobo { background: #B8492F; }
     .mini-swatch.caesar { background: #E3B23C; }
     .mini-swatch.lemony { background: #4F7F3A; }
+    .mini-swatch.mystery { background: repeating-linear-gradient(45deg, #1F4D3A 0 10px, #2b6a50 10px 20px); }
 
     .mini-flavor div {
       padding: 12px;
@@ -234,13 +235,13 @@
                 <h1>Reserve your first box</h1>
 
         <p class="lede">
-          9 kits. You bring the greens.
+          10 kits. You bring the greens.
         </p>
 
         <div class="checkout-highlight">
           <div>
-            <strong>Mixed box of 9 kits</strong>
-            <span>3 of each flavor</span>
+            <strong>Mixed box of 10 kits</strong>
+            <span>3 of each flavor, plus 1 new test flavor</span>
           </div>
           <div class="price">$89</div>
         </div>
@@ -266,6 +267,13 @@
               <h3>Lemony Basil Parm</h3>
                           </div>
           </article>
+
+          <article class="mini-flavor">
+            <div class="mini-swatch mystery"></div>
+            <div>
+              <h3>+ 1 new test flavor</h3>
+            </div>
+          </article>
         </div>
 
         <a class="button primary full-width" data-reserve href="#">Reserve my box · $89</a>
@@ -283,7 +291,7 @@
         </div>
 
         <div class="summary-row">
-          <span>Mixed box · 9 kits</span>
+          <span>Mixed box · 10 kits</span>
           <strong>$89.00</strong>
         </div>
 
