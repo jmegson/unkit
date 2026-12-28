@@ -536,3 +536,10 @@ h3 {
   .pouch strong { font-size: 1.1rem; }
   .founder-strip { grid-template-columns: 1fr; text-align: center; justify-items: center; }
 }
+
+/* 10-kit box: 3 flavors + 1 test flavor */
+.flavor-grid.four { grid-template-columns: repeat(4, 1fr); }
+.flavor-block.mystery { background: repeating-linear-gradient(45deg, #1F4D3A 0 14px, #2b6a50 14px 28px); }
+.flavor-block.mystery p { font-size: 0.92rem; margin-top: 4px; }
+@media (max-width: 960px) { .flavor-grid.four { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .flavor-grid.four { grid-template-columns: 1fr; } }
