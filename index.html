@@ -19,7 +19,7 @@
   <script src="/js/track.js"></script>
 </head>
 <body>
-  <div class="announce">Ships <span data-ship></span> · Free shipping · Full refund until it ships</div>
+  <div class="announce">Ships <span data-ship></span> · Free shipping</div>
 
   <header class="site-header">
     <a class="brand" href="/" aria-label="Unkit home">
@@ -33,8 +33,9 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-copy">
+    <section class="v-hero">
+      <figure class="v-hero-photo"><img src="/images/stock/hero.jpg" alt="A big salad being tossed in a bowl" fetchpriority="high"></figure>
+      <div class="v-hero-copy">
         <h1
           data-v-core="Craveable salads, delivered."
           data-v-takeout="Skip the $17 salad."
@@ -42,107 +43,70 @@
           data-v-crunch="All the good parts. None of the soggy."
           data-v-realfood="Real food. Nothing junky."
         >Craveable salads, delivered.</h1>
-        <p class="hero-subhead">Curated dressing, crunch, cheese and toppings. You add the greens. Lunch in 2 minutes.</p>
-        <div class="cta-row">
-          <a class="button primary" href="/build/">Reserve my box · $89</a>
-        </div>
-        <ul class="trust-row">
+        <p class="v-sub">Dressing, crunch, cheese and toppings. You add the greens.</p>
+        <a class="button primary v-cta" href="/build/">Reserve my box · $89</a>
+        <ul class="v-chips">
           <li>Ships <span data-ship></span></li>
           <li>Free shipping</li>
-          <li>Full refund until it ships</li>
-          <li>No subscription</li>
+          <li>Full refund</li>
         </ul>
-      </div>
-
-      <div class="kit-visual" aria-label="What's in every Unkit kit">
-        <p class="kit-label">In every kit</p>
-        <div class="kit-grid">
-          <div class="pouch dressing"><span class="pouch-tag">01</span><strong>Dressing</strong><span>Packed on its own</span></div>
-          <div class="pouch crunch"><span class="pouch-tag">02</span><strong>Crunch</strong><span>Stays crisp until you toss</span></div>
-          <div class="pouch cheese"><span class="pouch-tag">03</span><strong>Cheese</strong><span>Matched to the flavor</span></div>
-          <div class="pouch pickled"><span class="pouch-tag">04</span><strong>Toppings</strong><span>The finishing touch</span></div>
-        </div>
-        <div class="kit-plus"><span>+</span> your greens = lunch in 2 minutes</div>
       </div>
     </section>
 
-    <section class="steps" id="how-it-works">
-      <h2>How it works</h2>
-      <ol class="steps-grid">
-        <li><span class="number">01</span><h3>Reserve your box</h3><p>$89 for 10 kits. Change your mind? Full refund until it ships.</p></li>
-        <li><span class="number">02</span><h3>We ship it free</h3><p>Your box ships <span data-ship></span>. We'll email you tracking.</p></li>
-        <li><span class="number">03</span><h3>Grab your greens</h3><p>Any greens, grains or roasted veg you already have.</p></li>
-        <li><span class="number">04</span><h3>Toss, top, eat</h3><p>Dressing, then crunch and cheese. Lunch in 2 minutes.</p></li>
-      </ol>
+    <section class="v-flavors" id="flavors">
+      <h2>10 kits. 4 flavors.</h2>
+      <div class="v-flavor-row">
+        <article class="v-flavor adobo"><img src="/images/stock/adobo.jpg" alt=""><div><span>3 kits</span><h3>Smoky Adobo Lime</h3></div></article>
+        <article class="v-flavor caesar"><img src="/images/stock/caesar.jpg" alt="Spicy Caesar Crunch packet"><div><span>3 kits</span><h3>Spicy Caesar Crunch</h3></div></article>
+        <article class="v-flavor lemony"><img src="/images/stock/lemony.jpg" alt=""><div><span>3 kits</span><h3>Lemony Basil Parm</h3></div></article>
+        <article class="v-flavor mystery"><div class="v-mystery-art">?</div><div><span>1 kit</span><h3>New test flavor</h3></div></article>
+      </div>
+      <p class="v-swipe">Swipe for all 4 →</p>
+    </section>
+
+    <section class="v-how" id="how-it-works">
+      <figure class="concept"><picture><source media="(max-width: 760px)" srcset="/images/kit-concept-mobile.jpg"><img src="/images/kit-concept.jpg" alt="An Unkit kit pouch with its packets" loading="lazy"></picture></figure>
+      <div>
+        <h2>You already have the base. We make it craveable.</h2>
+        <ol class="v-steps">
+          <li><strong>Toss</strong> your greens in a bowl.</li>
+          <li><strong>Add</strong> the oil and vinegar.</li>
+          <li><strong>Top</strong> with crunch, cheese and toppings.</li>
+          <li><strong>Enjoy.</strong> Never soggy, because it's all packed separately.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="v-why">
+      <div><strong>Curated flavor</strong><span>Built by a salad-kit pro</span></div>
+      <div><strong>Real food</strong><span>Junk-free ingredients</span></div>
+      <div><strong>Zero risk</strong><span>Full refund until it ships</span></div>
     </section>
 
     <section class="founder-strip">
-      <img src="/images/founder.jpg" alt="Unkit's founder tossing a salad">
+      <img src="/images/founder.jpg" alt="Unkit's founder tossing a salad" loading="lazy">
       <div>
         <p class="founder-quote">"I used to develop salad kits for a beloved grocery chain, but I was sick of brown, soggy greens. You bring the greens (or beans!), we'll send everything else."</p>
         <p class="founder-sig">Unkit's founder · Based in Vermont · <a href="/about/">Our story</a></p>
       </div>
     </section>
 
-    <section class="reasons">
-      <h2>6 reasons to give Unkit a try</h2>
-      <div class="reasons-grid">
-        <article><span class="number">01</span><h3>Curated flavor</h3><p>Each kit is a complete flavor profile: bright, rich, salty and crunchy, all in balance.</p></article>
-        <article><span class="number">02</span><h3>Real food, no junk</h3><p>Junk-free ingredients you'd use in your own kitchen.</p></article>
-        <article><span class="number">03</span><h3>Made by a salad-kit pro</h3><p>Developed by someone who used to make grocery salad kits.</p></article>
-        <article><span class="number">04</span><h3>Never soggy</h3><p>Every part is packed separately until you toss.</p></article>
-        <article><span class="number">05</span><h3>Ready in 2 minutes</h3><p>No chopping, no cooking, no recipe.</p></article>
-        <article><span class="number">06</span><h3>Zero risk</h3><p>Full refund any time before it ships. No subscription.</p></article>
-      </div>
-    </section>
-
-    <section class="flavor-section" id="flavors">
-      <div class="flavor-inner">
-        <div class="section-heading">
-          <h2>What's in the box</h2>
-          <p class="section-sub">10 kits: 3 of each flavor, plus 1 new flavor we're testing. Every kit has dressing, crunch, cheese and toppings.</p>
-        </div>
-        <div class="flavor-grid four">
-          <article class="flavor-block adobo"><span class="flavor-count">3 kits</span><h3>Smoky Adobo Lime</h3></article>
-          <article class="flavor-block caesar"><span class="flavor-count">3 kits</span><h3>Spicy Caesar Crunch</h3></article>
-          <article class="flavor-block lemony"><span class="flavor-count">3 kits</span><h3>Lemony Basil Parm</h3></article>
-          <article class="flavor-block mystery"><span class="flavor-count">1 kit</span><h3>New test flavor</h3><p>A surprise we're trying out. Tell us what you think.</p></article>
-        </div>
-        <div class="box-offer">
-          <div>
-            <strong>First box · 10 kits · $89</strong>
-            <span>Ships <span data-ship></span> · Free shipping · Full refund until it ships</span>
-          </div>
-          <a class="button primary" href="/build/">Reserve my box</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="promise">
-      <h2>Our promise</h2>
-      <div class="promise-pair">
-        <div><h3>Real food</h3><p>Junk-free ingredients you'd use in your own kitchen.</p></div>
-        <div><h3>Full refund</h3><p>Change your mind before it ships? Email us and we'll refund every cent.</p></div>
-      </div>
-      <p class="promise-fine">Questions? <a href="mailto:hello@unkit.co">hello@unkit.co</a> · <a href="tel:+18029092923">(802) 909-2923</a><br>Secure checkout by Stripe · No subscription · One charge of $89</p>
-    </section>
-
     <section class="faq" id="faq">
       <h2>Questions</h2>
-      <details><summary>When does my box ship?</summary><p>It ships <span data-ship></span>. We'll email you tracking when it goes out.</p></details>
+      <details><summary>When does my box ship?</summary><p>It ships <span data-ship></span>. We'll email you tracking.</p></details>
       <details><summary>Can I get a refund?</summary><p>Yes, a full refund any time before it ships. Email <a href="mailto:hello@unkit.co">hello@unkit.co</a>.</p></details>
-      <details><summary>Why pay now?</summary><p>This is our first batch. Preordering reserves your box, and you can still cancel for a full refund until it ships.</p></details>
-      <details><summary>Is it a subscription?</summary><p>No. One box, one charge.</p></details>
-      <details><summary>What do I add?</summary><p>Greens, or grains, pasta or roasted veg. Protein is optional.</p></details>
-      <details><summary>How long do kits last?</summary><p>Dressing and crunch keep in the pantry. Cheese and toppings go in the fridge when your box arrives.</p></details>
-      <details><summary>How do I reach you?</summary><p><a href="mailto:hello@unkit.co">hello@unkit.co</a> · <a href="tel:+18029092923">(802) 909-2923</a>.</p></details>
-      <details><summary>Where do you ship?</summary><p>Anywhere in the lower 48 states, free. We can't ship to Alaska, Hawaii or US territories yet.</p></details>
+      <details><summary>Is it a subscription?</summary><p>No. One box, one $89 charge.</p></details>
+      <details><summary>How long do kits last?</summary><p>Dressing and crunch keep in the pantry. Cheese and toppings go in the fridge.</p></details>
+      <details><summary>Where do you ship?</summary><p>Free to the lower 48 states.</p></details>
     </section>
 
-    <section class="final-cta">
-      <h2>Your first box: $89.</h2>
-      <p>Ships <span data-ship></span>. Full refund until it does.</p>
-      <a class="button primary" href="/build/">Reserve my box</a>
+    <section class="v-final">
+      <figure class="v-final-art"><img src="/images/stock/greens.jpg" alt="A big bowl of fresh mixed greens" loading="lazy"><figcaption>You bring the greens.</figcaption></figure>
+      <div>
+        <h2>Your first box: $89.</h2>
+        <p>10 kits. Ships <span data-ship></span>. Full refund until it does.</p>
+        <a class="button primary" href="/build/">Reserve my box</a>
+      </div>
     </section>
   </main>
 
