@@ -23,7 +23,7 @@
   <style>
     .checkout-page {
       width: min(1120px, calc(100% - 32px));
-      margin: 24px auto 72px;
+      margin: 8px auto 72px;
     }
 
     .checkout-shell {
@@ -63,8 +63,11 @@
     }
 
     .checkout-card h1 {
-      font-size: clamp(3rem, 6vw, 5.4rem);
-      margin-bottom: 18px;
+      font-size: clamp(2.2rem, 4vw, 2.8rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 12px;
+      text-wrap: balance;
     }
 
     .lede {
@@ -72,7 +75,8 @@
       font-size: 1.2rem;
       line-height: 1.5;
       max-width: 620px;
-      margin-bottom: 26px;
+      margin-bottom: 20px;
+      text-wrap: balance;
     }
 
     .checkout-highlight {
@@ -84,7 +88,7 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 18px;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
     }
 
     .checkout-highlight strong {
@@ -160,6 +164,7 @@
 
     .summary-title h2 {
       font-size: 2rem;
+      letter-spacing: -0.03em;
       margin-bottom: 8px;
     }
 
@@ -213,6 +218,12 @@
       }
 
       .mini-swatch { height: 40px; }
+    }
+
+    @media (max-width: 480px) {
+      .checkout-highlight { gap: 10px; padding: 16px; }
+      .checkout-highlight strong { font-size: 1.05rem; white-space: nowrap; }
+      .checkout-highlight span { font-size: 0.95rem; }
     }
   </style>
 </head>
