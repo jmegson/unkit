@@ -41,17 +41,17 @@
       <figure class="v-hero-photo"><picture><source type="image/webp" srcset="/images/opt/hero-salad-800.webp 800w, /images/opt/hero-salad-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw"><img src="/images/stock/hero-salad.jpg" alt="A colorful salad bowl on a wooden board" width="1200" height="900" fetchpriority="high"></picture></figure>
       <div class="v-hero-copy">
         <h1
-          data-v-core="Craveable salads, delivered."
+          data-v-core="Craveable salad kits, delivered."
           data-v-takeout="Skip the $17 salad."
           data-v-sad="Your greens deserve better."
           data-v-crunch="All the good parts. None of the soggy."
           data-v-realfood="Real food. Nothing junky."
-        >Craveable salads, delivered.</h1>
+        >Craveable salad kits, delivered.</h1>
         <p class="v-sub">Dressing, crunch, cheese and toppings. You add the greens.</p>
         <a class="button primary v-cta" href="/build/">Reserve my box · $89</a>
         <ul class="v-chips">
           <li>Ships <span data-ship></span></li>
-          <li>Free shipping</li>
+          <li>Built by a salad-kit pro</li>
           <li>Cancel anytime before it ships</li>
         </ul>
       </div>
@@ -122,5 +122,15 @@
     <a href="/build/" class="footer-button">Reserve your first box</a>
     <span><a href="mailto:hello@unkit.co">hello@unkit.co</a> · <a href="tel:+18029092923">(802) 909-2923</a> · <a href="/privacy/">Privacy</a> · <a href="/about/">About</a></span>
   </footer>
+  <script>
+    // Phone: show the floating Reserve button only when the top one is off screen.
+    (function () {
+      var top = document.querySelector(".v-cta"), sticky = document.querySelector(".sticky-cta");
+      if (!top || !sticky || !("IntersectionObserver" in window)) return;
+      new IntersectionObserver(function (entries) {
+        sticky.classList.toggle("is-hidden", entries[entries.length - 1].isIntersecting);
+      }).observe(top);
+    })();
+  </script>
 </body>
 </html>

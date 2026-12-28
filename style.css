@@ -630,3 +630,7 @@ picture { display: block; } picture > img { display: block; }
 .flavor-block.mystery { position: relative; box-shadow: inset 0 0 0 3px var(--lettuce); }
 .mystery-badge { position: absolute; top: 14px; right: 14px; background: var(--lettuce); color: var(--green); font-weight: 850; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
 @media (max-width: 760px) { .mystery-badge { top: 10px; right: 10px; font-size: 0.65rem; padding: 4px 8px; } .v-flavors .flavor-block.mystery p { font-size: 0.85rem; } }
+
+/* KIT CLARITY PASS */
+.sticky-cta.is-hidden { visibility: hidden; }
+.checkout-kit img { display: block; width: 100%; max-width: 320px; height: auto; border-radius: 18px; margin: 0 0 14px; }
