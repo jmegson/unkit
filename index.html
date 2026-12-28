@@ -14,16 +14,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Unkit | Craveable salads, delivered</title>
   <meta name="description" content="10 chef-built salad kits: dressing, crunch, cheese and toppings. You bring the greens. Reserve your first box for $89, fully refundable until it ships." />
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://connect.facebook.net" />
+  <link rel="preconnect" href="https://www.facebook.com" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/images/opt/hero-salad-800.webp 800w, /images/opt/hero-salad-1200.webp 1200w" imagesizes="(max-width: 760px) 100vw, 50vw" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/images/opt/hero-salad-800.webp 800w, /images/opt/hero-salad-1200.webp 1200w" imagesizes="(max-width: 760px) 100vw, 50vw" fetchpriority="high" />
   <script src="/js/config.js"></script>
   <script src="/js/track.js"></script>
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <div class="announce">Ships <span data-ship></span> · Free shipping</div>
 
   <header class="site-header">
     <a class="brand" href="/" aria-label="Unkit home">
-      <img src="/images/unkit-logo-full.png" alt="Unkit" class="brand-logo">
+      <picture><source srcset="/images/opt/logo-320.webp" type="image/webp"><img src="/images/unkit-logo-full.png" alt="Unkit" class="brand-logo" width="160" height="72"></picture>
     </a>
     <div class="nav-right">
       <a class="nav-link" href="#how-it-works">How it works</a>
@@ -34,7 +38,7 @@
 
   <main>
     <section class="v-hero">
-      <figure class="v-hero-photo"><img src="/images/stock/hero-salad.jpg" alt="A colorful salad bowl on a wooden board" fetchpriority="high"></figure>
+      <figure class="v-hero-photo"><picture><source type="image/webp" srcset="/images/opt/hero-salad-800.webp 800w, /images/opt/hero-salad-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw"><img src="/images/stock/hero-salad.jpg" alt="A colorful salad bowl on a wooden board" width="1200" height="900" fetchpriority="high"></picture></figure>
       <div class="v-hero-copy">
         <h1
           data-v-core="Craveable salads, delivered."
@@ -64,7 +68,7 @@
     </section>
 
     <section class="v-how" id="how-it-works">
-      <figure class="concept"><picture><source media="(max-width: 760px)" srcset="/images/kit-concept-mobile.jpg"><img src="/images/kit-concept.jpg" alt="An Unkit Spicy Caesar kit: pouch, olive oil, creamy caesar dressing, crunch, pickled veg and parmesan" loading="lazy"></picture></figure>
+      <figure class="concept"><picture><source media="(max-width: 760px)" type="image/webp" srcset="/images/opt/kit-concept-mobile-720.webp"><source media="(max-width: 760px)" srcset="/images/kit-concept-mobile.jpg"><source type="image/webp" srcset="/images/opt/kit-concept-1325.webp"><img src="/images/kit-concept.jpg" width="1325" height="682" decoding="async" alt="An Unkit Spicy Caesar kit: pouch, olive oil, creamy caesar dressing, crunch, pickled veg and parmesan" loading="lazy"></picture></figure>
       <div>
         <h2>You already have the base. We make it craveable.</h2>
         <ol class="v-steps">
@@ -83,7 +87,7 @@
     </section>
 
     <section class="founder-strip">
-      <img src="/images/founder.jpg" alt="Unkit's founder tossing a salad" loading="lazy">
+      <picture><source type="image/webp" srcset="/images/opt/founder-240.webp"><img src="/images/founder.jpg" alt="Unkit's founder tossing a salad" width="120" height="120" loading="lazy" decoding="async"></picture>
       <div>
         <p class="founder-quote">"I used to develop salad kits for a beloved grocery chain, but I was sick of brown, soggy greens. You bring the greens (or beans!), we'll send everything else."</p>
         <p class="founder-sig">Unkit's founder · Based in Vermont · <a href="/about/">Our story</a></p>
@@ -100,7 +104,7 @@
     </section>
 
     <section class="v-final">
-      <figure class="v-final-art"><img src="/images/stock/greens.jpg" alt="A big bowl of fresh mixed greens" loading="lazy"><figcaption>You bring the greens.</figcaption></figure>
+      <figure class="v-final-art"><picture><source type="image/webp" srcset="/images/opt/greens-800.webp"><img src="/images/stock/greens.jpg" alt="A big bowl of fresh mixed greens" width="1000" height="800" loading="lazy" decoding="async"></picture><figcaption>You bring the greens.</figcaption></figure>
       <div>
         <h2>Your first box: $89.</h2>
         <p>10 kits. Ships <span data-ship></span>. Full refund until it does.</p>
