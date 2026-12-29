@@ -158,6 +158,20 @@
       text-align: center;
     }
 
+    .checkout-founder {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 20px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+    }
+
+    .checkout-founder img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; display: block; }
+    .checkout-founder .founder-quote { font-size: 1rem; line-height: 1.45; margin-bottom: 4px; }
+
     .summary-title {
       margin-bottom: 18px;
     }
@@ -267,6 +281,13 @@
         <p class="microcopy">
           Ships <span data-ship></span> · Free shipping · No subscription<br>Full refund any time before it ships · Secure checkout by Stripe
         </p>
+        <div class="checkout-founder">
+          <picture><source type="image/webp" srcset="/images/opt/founder-240.webp"><img src="/images/founder.jpg" alt="Unkit's founder tossing a salad" width="72" height="72" loading="lazy" decoding="async"></picture>
+          <div>
+            <p class="founder-quote">"I used to develop salad kits for a beloved grocery chain."</p>
+            <p class="founder-sig">Unkit's founder · Based in Vermont</p>
+          </div>
+        </div>
         <div class="mini-flavor-grid after-cta">
           <article class="mini-flavor">
             <div class="mini-swatch adobo"></div>
