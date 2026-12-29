@@ -6,7 +6,7 @@ window.UNKIT = {
   STRIPE_LINK: "https://buy.stripe.com/00wdRb2SL5ls7yF5A00Ba00",
   // Meta Pixel ID (Events Manager > Data sources). Leave "" to disable.
   META_PIXEL_ID: "1844407480221777",
-  // Shown next to every Reserve button, e.g. "late February 2027".
+  // Shown next to the Order button, e.g. "late February 2027".
   SHIP_WINDOW: "by early March 2027",
   PRICE: 89
 };

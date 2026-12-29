@@ -49,7 +49,7 @@
       el.textContent = C.SHIP_WINDOW;
     });
 
-    // Reserve buttons go to Stripe, tagged with the ad angle.
+    // Order buttons go to Stripe, tagged with the ad angle.
     document.querySelectorAll("[data-reserve]").forEach(function (el) {
       // client_reference_id = angle + ad (utm_content), so each Stripe payment
       // can be tied to the ad that drove it. Stripe allows [A-Za-z0-9_-], 200 max.
