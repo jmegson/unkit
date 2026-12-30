@@ -33,11 +33,24 @@ function origin(req) {
   return /^[a-z0-9-]+\.vercel\.app$/.test(host) ? "https://" + host : "https://unkit.co";
 }
 
+// Says which key is missing or in the wrong place, never its value.
+function keyProblem(secret, publishable) {
+  const s = /^(sk|rk)_(live|test)_/.exec(secret);
+  const p = /^pk_(live|test)_/.exec(publishable);
+  if (!s) return "STRIPE_SECRET_KEY is " + (secret ? "not a secret key" : "missing");
+  if (!p) return "STRIPE_PUBLISHABLE_KEY is " + (publishable ? "not a publishable key" : "missing");
+  if (s[2] !== p[1]) return "the two keys are from different Stripe accounts";
+  if (process.env.VERCEL_ENV === "preview" && s[2] === "live") return "live keys are set on Preview";
+  if (process.env.VERCEL_ENV === "production" && s[2] === "test") return "sandbox keys are set on Production";
+  return "";
+}
+
 module.exports = async function (req, res) {
   res.setHeader("Cache-Control", "no-store");
   const key = process.env.STRIPE_SECRET_KEY || "";
   const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY || "";
-  if (!key || !publishableKey) return res.status(503).json({ error: "not_configured" });
+  const problem = keyProblem(key, publishableKey);
+  if (problem) return res.status(503).json({ error: "not_configured", problem: problem });
 
   try {
     if (req.method === "GET") {
