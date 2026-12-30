@@ -1,0 +1,83 @@
+// Creates (POST) and checks (GET) the Stripe Checkout Session behind /checkout/.
+//
+// STRIPE_SECRET_KEY and STRIPE_PUBLISHABLE_KEY are Vercel environment variables:
+// live keys for Production, sandbox keys for Preview. For live, a restricted key
+// with just "Checkout Sessions: Write" is enough. Never put keys in this repo.
+// With no keys set, /checkout/ sends buyers to the Payment Link.
+//
+// Settings here mirror the live Payment Link (plink_1Un6pMRxs04zuuExPqmCY79i),
+// which stays on as the fallback. If the ship date or refund terms change,
+// update both.
+const STRIPE_VERSION = "2026-12-16.endive";
+const LIVE_PRICE = "price_1Ukc2VRxs04zuuExk9LG68Rk";
+const SANDBOX_PRICE = "price_1UkawTRsAkgVL1OWnQRgW0kr";
+
+function stripe(path, form) {
+  return fetch("https://api.stripe.com/v1/checkout/sessions" + path, {
+    method: form ? "POST" : "GET",
+    headers: {
+      Authorization: "Bearer " + process.env.STRIPE_SECRET_KEY,
+      "Stripe-Version": STRIPE_VERSION
+    },
+    body: form ? new URLSearchParams(form) : undefined,
+    signal: AbortSignal.timeout(8000)
+  }).then(async function (r) {
+    const data = await r.json();
+    if (!r.ok) throw new Error((data.error && data.error.message) || "Stripe " + r.status);
+    return data;
+  });
+}
+
+function origin(req) {
+  const host = String(req.headers.host || "");
+  return /^[a-z0-9-]+\.vercel\.app$/.test(host) ? "https://" + host : "https://unkit.co";
+}
+
+module.exports = async function (req, res) {
+  res.setHeader("Cache-Control", "no-store");
+  const key = process.env.STRIPE_SECRET_KEY || "";
+  const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY || "";
+  if (!key || !publishableKey) return res.status(503).json({ error: "not_configured" });
+
+  try {
+    if (req.method === "GET") {
+      const id = String((req.query && req.query.session_id) || "");
+      if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) return res.status(400).json({ error: "bad_session" });
+      const s = await stripe("/" + id);
+      return res.status(200).json({ status: s.status });
+    }
+    if (req.method !== "POST") return res.status(405).json({ error: "method" });
+
+    // Ad angle + ad name, same format the Payment Link used.
+    const ref = String((req.query && req.query.ref) || "").replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 200);
+    const form = {
+      ui_mode: "embedded_page",
+      mode: "payment",
+      "line_items[0][price]": /_test_/.test(key) ? SANDBOX_PRICE : LIVE_PRICE,
+      "line_items[0][quantity]": "1",
+      "automatic_tax[enabled]": "true",
+      billing_address_collection: "required",
+      "shipping_address_collection[allowed_countries][0]": "US",
+      "invoice_creation[enabled]": "true",
+      "invoice_creation[invoice_data][description]": "Ships by early March 2027. Fully refundable until it ships.",
+      "custom_text[submit][message]": "Full refund any time before it ships. Ships to the lower 48 states.",
+      "branding_settings[background_color]": "#FFFCF5",
+      "branding_settings[button_color]": "#1F4D3A",
+      "branding_settings[border_style]": "rounded",
+      // Cards finish on the page. Methods that leave the site (Klarna, Cash App)
+      // come back here, and the page checks they really paid before /thanks/.
+      redirect_on_completion: "if_required",
+      return_url: origin(req) + "/checkout/?session_id={CHECKOUT_SESSION_ID}"
+    };
+    if (ref) form.client_reference_id = ref;
+    const s = await stripe("", form);
+    return res.status(200).json({
+      id: s.id,
+      clientSecret: s.client_secret,
+      publishableKey: publishableKey
+    });
+  } catch (e) {
+    console.error("checkout:", e.message);
+    return res.status(502).json({ error: "stripe" });
+  }
+};

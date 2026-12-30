@@ -49,15 +49,13 @@
       el.textContent = C.SHIP_WINDOW;
     });
 
-    // Order buttons go to Stripe, tagged with the ad angle.
+    // Order buttons go to /checkout/, tagged with the ad angle.
     document.querySelectorAll("[data-reserve]").forEach(function (el) {
       // client_reference_id = angle + ad (utm_content), so each Stripe payment
       // can be tied to the ad that drove it. Stripe allows [A-Za-z0-9_-], 200 max.
       var ref = [variant, sessionStorage.getItem("unkit_utm_content") || ""]
         .join("__").replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 200);
-      var url = new URL(C.STRIPE_LINK);
-      url.searchParams.set("client_reference_id", ref);
-      el.href = url.toString();
+      el.href = "/checkout/?ref=" + encodeURIComponent(ref);
       el.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey) {
           track("InitiateCheckout", { value: C.PRICE, currency: "USD" });
@@ -65,6 +63,7 @@
         }
         e.preventDefault();
         var href = el.href;
+        sessionStorage.setItem("unkit_ref", ref);
         track("InitiateCheckout", { value: C.PRICE, currency: "USD" }, function () {
           location.href = href;
         });
