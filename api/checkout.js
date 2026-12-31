@@ -73,7 +73,7 @@ module.exports = async function (req, res) {
       "shipping_address_collection[allowed_countries][0]": "US",
       "invoice_creation[enabled]": "true",
       "invoice_creation[invoice_data][description]": "Ships by early March 2027. Fully refundable until it ships.",
-      "custom_text[submit][message]": "Full refund any time before it ships. Ships to the lower 48 states.",
+      "custom_text[submit][message]": "Full refund anytime before it ships. Ships to the lower 48 states.",
       "branding_settings[background_color]": "#FFFCF5",
       "branding_settings[button_color]": "#1F4D3A",
       "branding_settings[border_style]": "rounded",
