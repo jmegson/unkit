@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H3693PBV2R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H3693PBV2R');
+</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secure checkout | Unkit</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Pay for your first Unkit box." />
+  <link rel="preconnect" href="https://connect.facebook.net" />
+  <link rel="preconnect" href="https://www.facebook.com" />
+  <script src="/js/config.js"></script>
+  <script src="/js/track.js"></script>
+  <script src="https://js.stripe.com/endive/stripe.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+
+  <style>
+    .pay-page { width: min(1120px, calc(100% - 32px)); margin: 8px auto 72px; }
+    .pay-page h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 18px; }
+
+    .pay-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      grid-template-areas: "order form" "more form";
+      grid-template-rows: auto 1fr;
+      gap: 20px 28px;
+      align-items: start;
+    }
+    .pay-order { grid-area: order; }
+    .pay-form { grid-area: form; }
+    .pay-more { grid-area: more; }
+
+    .pay-order, .pay-form {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 12px 32px rgba(31, 77, 58, 0.07);
+      overflow: hidden;
+    }
+    .pay-order img { display: block; width: 100%; height: auto; }
+    .pay-order-text { padding: 20px 22px 22px; }
+    .pay-line { display: flex; justify-content: space-between; gap: 14px; color: var(--green); font-weight: 850; font-size: 1.15rem; }
+    .pay-order p { color: #48685A; line-height: 1.45; margin: 4px 0 0; }
+
+    .pay-form { padding: 20px; min-height: 560px; }
+    .pay-note { background: #FFF0DA; color: var(--green); border-radius: 16px; padding: 14px 16px; line-height: 1.45; margin-bottom: 16px; }
+    .pay-wait { color: var(--muted); text-align: center; padding: 120px 0; margin: 0; }
+
+    .pay-promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: #36584A; line-height: 1.4; }
+    .pay-promises li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+    .pay-promises li::before { content: "\2713"; color: var(--green); font-weight: 900; }
+
+    @media (max-width: 860px) {
+      .pay-page { margin-top: 0; }
+      .pay-page h1 { margin-bottom: 14px; }
+      .pay-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "order" "form" "more"; grid-template-rows: none; gap: 14px; }
+      .pay-order { display: grid; grid-template-columns: 104px 1fr; align-items: stretch; border-radius: 22px; }
+      .pay-order picture { display: block; height: 100%; }
+      .pay-order img { height: 100%; object-fit: cover; object-position: 6% 50%; }
+      .pay-order-text { padding: 14px 16px; }
+      .pay-line { font-size: 1.02rem; }
+      .pay-order p { font-size: 0.93rem; }
+      .pay-form { padding: 12px 8px; border-radius: 22px; }
+      .pay-more { padding: 8px 4px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Unkit home">
+      <picture><source srcset="/images/opt/logo-320.webp" type="image/webp"><img src="/images/unkit-logo-full.png" alt="Unkit" class="brand-logo" width="160" height="72"></picture>
+    </a>
+    <a class="nav-link" href="/build/">Back to box</a>
+  </header>
+
+  <main class="pay-page">
+    <h1>Secure checkout</h1>
+    <div class="pay-shell">
+
+      <section class="pay-order" aria-label="Your order">
+        <picture><source type="image/webp" srcset="/images/opt/kit-marble-900.webp"><img src="/images/kit-marble.jpg" width="1536" height="1024" alt="An Unkit Spicy Caesar Crunch kit on marble: pouch, olive oil, creamy caesar dressing, crunchy chickpeas, pickled cabbage and carrot, and aged parmesan"></picture>
+        <div class="pay-order-text">
+          <div class="pay-line"><span>Mixed box of 10 kits</span><span>$89</span></div>
+          <p>3 of each flavor, plus 1 Mystery Kit</p>
+          <p>Ships <span data-ship></span></p>
+        </div>
+      </section>
+
+      <section class="pay-form" aria-label="Payment">
+        <p id="checkout-note" class="pay-note" role="status" hidden></p>
+        <div id="checkout-form" aria-busy="true"><p class="pay-wait">Loading secure payment…</p></div>
+        <noscript><p class="pay-note"><a href="https://buy.stripe.com/00wdRb2SL5ls7yF5A00Ba00"><u>Pay on Stripe's secure page</u></a></p></noscript>
+      </section>
+
+      <section class="pay-more" aria-label="Good to know">
+        <ul class="pay-promises">
+          <li>Full refund any time before it ships</li>
+          <li>Free shipping, lower 48 states</li>
+          <li>No subscription</li>
+          <li>Payment handled by Stripe. We never see your card number.</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© Unkit</span>
+    <a href="/" class="footer-button">Back to home</a>
+    <span><a href="mailto:hello@unkit.co">hello@unkit.co</a> · <a href="tel:+18029092923">(802) 909-2923</a> · <a href="/privacy/">Privacy</a></span>
+  </footer>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

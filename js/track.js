@@ -9,8 +9,12 @@
   });
   var variant = sessionStorage.getItem("unkit_v") || "core";
 
+  // Only the real site reports to Meta and GA4, so test orders on Vercel
+  // previews never count as sales.
+  var live = location.hostname === "unkit.co";
+
   // Meta Pixel
-  if (C.META_PIXEL_ID) {
+  if (live && C.META_PIXEL_ID) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -30,12 +34,12 @@
     if (window.fbq) fbq("track", name, data);
     var called = false;
     function finish() { if (!called) { called = true; if (done) done(); } }
-    if (window.gtag) {
+    if (live && window.gtag) {
       gtag("event", GA4_NAMES[name] || name, Object.assign({}, data, {
         event_callback: finish
       }));
     }
-    setTimeout(finish, window.gtag ? 600 : 0);
+    setTimeout(finish, live && window.gtag ? 600 : 0);
   }
   window.unkitTrack = track;
 
@@ -49,15 +53,13 @@
       el.textContent = C.SHIP_WINDOW;
     });
 
-    // Order buttons go to Stripe, tagged with the ad angle.
+    // Order buttons go to /checkout/, tagged with the ad angle.
     document.querySelectorAll("[data-reserve]").forEach(function (el) {
       // client_reference_id = angle + ad (utm_content), so each Stripe payment
       // can be tied to the ad that drove it. Stripe allows [A-Za-z0-9_-], 200 max.
       var ref = [variant, sessionStorage.getItem("unkit_utm_content") || ""]
         .join("__").replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 200);
-      var url = new URL(C.STRIPE_LINK);
-      url.searchParams.set("client_reference_id", ref);
-      el.href = url.toString();
+      el.href = "/checkout/?ref=" + encodeURIComponent(ref);
       el.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey) {
           track("InitiateCheckout", { value: C.PRICE, currency: "USD" });
@@ -65,6 +67,7 @@
         }
         e.preventDefault();
         var href = el.href;
+        sessionStorage.setItem("unkit_ref", ref);
         track("InitiateCheckout", { value: C.PRICE, currency: "USD" }, function () {
           location.href = href;
         });
