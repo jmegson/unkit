@@ -59,7 +59,7 @@
     .pay-promises li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
     .pay-promises li::before { content: "\2713"; color: var(--green); font-weight: 900; }
 
-    .pay-order .pay-offer { background: #E8F4DF; color: var(--green); border-radius: 12px; padding: 10px 12px; margin-top: 12px; }
+    .pay-order .pay-offer { border-radius: 0; margin: 0; }
     .pay-skip { display: none; }
     .not-ready { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; margin-bottom: 22px; }
     .not-ready h2 { font-size: 1.25rem; letter-spacing: -0.02em; margin-bottom: 14px; }
@@ -84,8 +84,9 @@
       .pay-page h1 { margin-bottom: 14px; }
       .pay-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "order" "form" "more"; grid-template-rows: none; gap: 14px; }
       .pay-order { display: grid; grid-template-columns: 104px 1fr; align-items: stretch; border-radius: 22px; }
-      .pay-order picture { display: block; height: 100%; }
-      .pay-order img { height: 100%; object-fit: cover; object-position: 6% 50%; }
+      .pay-order .pay-offer { grid-column: 1 / -1; }
+      .pay-order > picture { display: block; height: 100%; }
+      .pay-order > picture img { height: 100%; object-fit: cover; object-position: 6% 50%; }
       .pay-order-text { padding: 14px 16px; }
       .pay-line { font-size: 1.02rem; }
       .pay-order p { font-size: 0.93rem; }
@@ -113,8 +114,11 @@
           <div class="pay-line"><span>Mixed box of 10 kits</span><span>$89</span></div>
           <p>3 of each flavor, plus 1 Mystery Kit</p>
           <p>Ships <span data-ship></span></p>
-          <p class="pay-offer only-offer"><strong>+ Free croutons for life</strong><br>In this box and every box you order after it</p>
           <p class="pay-skip only-email"><a href="#not-ready">Not ready to order?</a></p>
+        </div>
+        <div class="offer pay-offer only-offer">
+          <div><strong><b>Free</b> croutons for life</strong><span>In this box and every box you order after it.</span></div>
+          <picture><source type="image/webp" srcset="/images/opt/croutons-480.webp"><img src="/images/stock/croutons.jpg" width="720" height="720" alt="Golden toasted croutons"></picture>
         </div>
       </section>
 
