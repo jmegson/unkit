@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://connect.facebook.net" />
   <link rel="preconnect" href="https://www.facebook.com" />
   <script src="/js/config.js"></script>
+  <script src="/js/test.js"></script>
   <script src="/js/track.js"></script>
   <script src="https://js.stripe.com/endive/stripe.js"></script>
   <link rel="stylesheet" href="/style.css" />
@@ -58,13 +59,34 @@
     .pay-promises li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
     .pay-promises li::before { content: "\2713"; color: var(--green); font-weight: 900; }
 
+    .pay-order .pay-offer { border-radius: 0; margin: 0; }
+    .pay-skip { display: none; }
+    .not-ready { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; margin-bottom: 22px; }
+    .not-ready h2 { font-size: 1.25rem; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .not-ready h2:last-child, .not-ready p { margin-bottom: 0; }
+    .nr-label, .not-ready legend { display: block; font-weight: 750; color: var(--green); font-size: 0.95rem; padding: 0; margin-bottom: 6px; }
+    .nr-label span, .not-ready legend span { font-weight: 400; color: var(--muted); }
+    .not-ready input[type=email], .not-ready input[type=text] { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid rgba(31, 77, 58, 0.45); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
+    .not-ready fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+    .not-ready fieldset label { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: #36584A; cursor: pointer; }
+    .not-ready input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--green); flex: none; }
+    .not-ready button { width: 100%; font: inherit; font-weight: 850; cursor: pointer; }
+    .not-ready button:disabled { opacity: 0.6; }
+    .nr-fine { color: var(--muted); font-size: 0.88rem; margin-top: 10px; }
+    #notify-status { color: var(--green); font-weight: 700; line-height: 1.45; outline: none; }
+    #notify-status:not(:empty) { margin-top: 12px; }
+
     @media (max-width: 860px) {
+      .pay-skip.only-email { display: block; }
+      html:not(.has-email) .pay-skip { display: none; }
+      .pay-order .pay-skip a { text-decoration: underline; display: inline-block; padding: 6px 0; }
       .pay-page { margin-top: 0; }
       .pay-page h1 { margin-bottom: 14px; }
       .pay-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "order" "form" "more"; grid-template-rows: none; gap: 14px; }
       .pay-order { display: grid; grid-template-columns: 104px 1fr; align-items: stretch; border-radius: 22px; }
-      .pay-order picture { display: block; height: 100%; }
-      .pay-order img { height: 100%; object-fit: cover; object-position: 6% 50%; }
+      .pay-order .pay-offer { grid-column: 1 / -1; }
+      .pay-order > picture { display: block; height: 100%; }
+      .pay-order > picture img { height: 100%; object-fit: cover; object-position: 6% 50%; }
       .pay-order-text { padding: 14px 16px; }
       .pay-line { font-size: 1.02rem; }
       .pay-order p { font-size: 0.93rem; }
@@ -92,6 +114,11 @@
           <div class="pay-line"><span>Mixed box of 10 kits</span><span>$89</span></div>
           <p>3 of each flavor, plus 1 Mystery Kit</p>
           <p>Ships <span data-ship></span></p>
+          <p class="pay-skip only-email"><a href="#not-ready">Not ready to order?</a></p>
+        </div>
+        <div class="offer pay-offer only-offer">
+          <div><strong><b>Free</b> croutons for life</strong><span>In this box and every box you order after it.</span></div>
+          <picture><source type="image/webp" srcset="/images/opt/croutons-480.webp"><img src="/images/stock/croutons.jpg" width="720" height="720" alt="Golden toasted croutons"></picture>
         </div>
       </section>
 
@@ -101,7 +128,28 @@
         <noscript><p class="pay-note"><a href="https://buy.stripe.com/00wdRb2SL5ls7yF5A00Ba00"><u>Pay on Stripe's secure page</u></a></p></noscript>
       </section>
 
-      <section class="pay-more" aria-label="Good to know">
+      <div class="pay-more">
+      <section id="not-ready" class="not-ready only-email" aria-labelledby="not-ready-title">
+        <form id="notify-form">
+          <h2 id="not-ready-title">Not ready? Tell me when it ships.</h2>
+          <label class="nr-label" for="notify-email">Email</label>
+          <input id="notify-email" type="email" name="email" autocomplete="email" maxlength="200" required>
+          <fieldset>
+            <legend>What's holding you back? <span>(optional)</span></legend>
+            <label><input type="checkbox" name="reason" value="price"> The price</label>
+            <label><input type="checkbox" name="reason" value="wait"> The wait until March</label>
+            <label><input type="checkbox" name="reason" value="new_brand"> I don't know Unkit yet</label>
+            <label><input type="checkbox" name="reason" value="too_many"> 10 kits is a lot</label>
+            <label><input type="checkbox" name="reason" value="food"> Not sure I'd like the food</label>
+          </fieldset>
+          <label class="nr-label" for="notify-note">Anything else? <span>(optional)</span></label>
+          <input id="notify-note" type="text" name="note" maxlength="400" autocomplete="off">
+          <button class="button secondary" type="submit">Email me when it ships</button>
+          <p class="nr-fine">We'll only email you about Unkit. <a href="/privacy/"><u>Privacy</u></a></p>
+        </form>
+        <p id="notify-status" role="status" tabindex="-1"></p>
+      </section>
+      <section aria-label="Good to know">
         <ul class="pay-promises">
           <li>Change your mind? No problem! Full refund anytime before it ships.</li>
           <li>Free shipping, lower 48 states</li>
@@ -109,6 +157,7 @@
           <li>Payment handled by Stripe. We never see your card number.</li>
         </ul>
       </section>
+      </div>
 
     </div>
   </main>

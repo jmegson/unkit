@@ -18,11 +18,13 @@
   <link rel="preconnect" href="https://www.facebook.com" />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/images/opt/hero-pepitas-brick-800.webp 800w, /images/opt/hero-pepitas-brick-1200.webp 1200w" imagesizes="(max-width: 760px) 100vw, 50vw" fetchpriority="high" />
   <script src="/js/config.js"></script>
+  <script src="/js/test.js"></script>
   <script src="/js/track.js"></script>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="announce">Free shipping</div>
+  <div class="announce no-offer">Free shipping</div>
+  <div class="announce gold only-offer"><strong>Free croutons for life</strong> when you order by January 7</div>
 
   <header class="site-header">
     <a class="brand" href="/" aria-label="Unkit home">
@@ -37,7 +39,8 @@
 
   <main>
     <section class="v-hero">
-      <figure class="v-hero-photo"><picture><source type="image/webp" srcset="/images/opt/hero-pepitas-brick-800.webp 800w, /images/opt/hero-pepitas-brick-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw"><img src="/images/stock/hero-pepitas-brick.jpg" alt="A wooden bowl of dressed greens with asparagus ribbons, dried figs and toasted pepitas" width="1200" height="1200" fetchpriority="high"></picture></figure>
+      <figure class="v-hero-photo"><picture><source type="image/webp" srcset="/images/opt/hero-pepitas-brick-800.webp 800w, /images/opt/hero-pepitas-brick-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw"><img src="/images/stock/hero-pepitas-brick.jpg" alt="A wooden bowl of dressed greens with asparagus ribbons, dried figs and toasted pepitas" width="1200" height="1200" fetchpriority="high"></picture>
+        <a class="offer-seal only-offer" href="/build/"><b>Free</b><span>croutons<br>for life</span><small>Order by Jan 7</small></a></figure>
       <div class="v-hero-copy">
         <h1
           data-v-core="Craveable salad kits, delivered."

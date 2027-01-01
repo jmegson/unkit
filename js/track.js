@@ -25,12 +25,12 @@
   }
 
   // GA4 recommended names, so GA4 fills its funnel and revenue reports.
-  var GA4_NAMES = { ViewContent: "view_item", InitiateCheckout: "begin_checkout", Purchase: "purchase" };
+  var GA4_NAMES = { ViewContent: "view_item", InitiateCheckout: "begin_checkout", Purchase: "purchase", Lead: "generate_lead" };
 
   // done() runs once GA4 has sent the event (or after 600ms), so a click that
   // leaves the page does not drop the GA4 hit. The pixel sends immediately.
   function track(name, data, done) {
-    data = Object.assign({ variant: variant }, data || {});
+    data = Object.assign({ variant: variant, test: (window.UNKIT_TEST || {}).version }, data || {});
     if (window.fbq) fbq("track", name, data);
     var called = false;
     function finish() { if (!called) { called = true; if (done) done(); } }

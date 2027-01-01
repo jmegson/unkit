@@ -12,6 +12,9 @@ const STRIPE_VERSION = "2026-12-16.endive";
 const LIVE_PRICE = "price_1Ukc2VRxs04zuuExk9LG68Rk";
 const SANDBOX_PRICE = "price_1UkawTRsAkgVL1OWnQRgW0kr";
 
+// "Free croutons for life" ends at midnight ET after January 7 (also in js/config.js).
+const OFFER_ENDS = Date.parse("2027-01-08T00:00:00-05:00");
+
 function stripe(path, form) {
   return fetch("https://api.stripe.com/v1/checkout/sessions" + path, {
     method: form ? "POST" : "GET",
@@ -63,6 +66,8 @@ module.exports = async function (req, res) {
 
     // Ad angle + ad name, same format the Payment Link used.
     const ref = String((req.query && req.query.ref) || "").replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 200);
+    const offer = (req.query && req.query.offer) === "1" && Date.now() < OFFER_ENDS;
+    const test = String((req.query && req.query.test) || "");
     const form = {
       ui_mode: "embedded_page",
       mode: "payment",
@@ -82,10 +87,18 @@ module.exports = async function (req, res) {
       redirect_on_completion: "if_required",
       return_url: origin(req) + "/checkout/?session_id={CHECKOUT_SESSION_ID}"
     };
+    if (["email", "croutons", "both"].includes(test)) form["metadata[test]"] = test;
+    if (offer) {
+      // On the order and the emailed invoice, so the promise is on record.
+      form["metadata[offer]"] = "croutons_for_life";
+      form["invoice_creation[invoice_data][description]"] +=
+        " Includes free croutons in this box and every box you order after it.";
+    }
     if (ref) form.client_reference_id = ref;
     const s = await stripe("", form);
     return res.status(200).json({
       id: s.id,
+      offer: offer,
       clientSecret: s.client_secret,
       publishableKey: publishableKey
     });

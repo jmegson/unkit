@@ -9,5 +9,10 @@ window.UNKIT = {
   META_PIXEL_ID: "1844407480221777",
   // Shown next to the Order button, e.g. "late February 2027".
   SHIP_WINDOW: "by early March 2027",
-  PRICE: 89
+  PRICE: 89,
+  // Email box on /checkout/ vs "free croutons for life" (see js/test.js).
+  // "both" = everyone sees both. "split" = half see one, half see the other. "off" = neither.
+  TEST_MODE: "both",
+  // Midnight ET at the end of January 7. Also set in api/checkout.js.
+  OFFER_ENDS: "2027-01-08T00:00:00-05:00"
 };
