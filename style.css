@@ -636,3 +636,17 @@ picture { display: block; } picture > img { display: block; }
 .sticky-cta.is-hidden { visibility: hidden; }
 .checkout-kit img { display: block; width: 100%; height: auto; border-radius: 24px; margin: 0 0 16px; }
 .checkout-serves { display: block; margin-top: 6px; }
+
+/* Croutons offer + checkout email box: js/test.js sets these classes on <html>. */
+html:not(.has-offer) .only-offer,
+html.has-offer .no-offer,
+html:not(.has-email) .only-email { display: none; }
+.offer { background: #E8F4DF; border-radius: 18px; padding: 14px 18px; margin: 0 0 14px; color: var(--green); line-height: 1.45; }
+.offer strong { display: block; font-size: 1.1rem; }
+@media (max-width: 760px) {
+  /* Keeps the Order button on a phone's first screen; details are in the order summary. */
+  .offer { padding: 10px 14px; font-size: 0.95rem; }
+  .offer strong { display: inline; font-size: 1rem; }
+  .offer strong::after { content: "."; }
+  .offer-more { display: none; }
+}

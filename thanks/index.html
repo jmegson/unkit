@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://connect.facebook.net" />
   <link rel="preconnect" href="https://www.facebook.com" />
   <script src="/js/config.js"></script>
+  <script src="/js/test.js"></script>
   <script src="/js/track.js"></script>
   <link rel="stylesheet" href="/style.css" />
 
@@ -98,6 +99,8 @@
       <div>
         <h2>Your box: 10 kits</h2>
         <p>3 of each flavor, plus 1 Mystery Kit.</p>
+        <p id="thanks-offer" hidden><strong>Plus free croutons for life,</strong> in this box and every box you order after it.</p>
+        <script>if (sessionStorage.getItem("unkit_offer") === "1") document.getElementById("thanks-offer").hidden = false;</script>
       </div>
     </section>
     <ol class="next-steps" aria-label="What happens next">
