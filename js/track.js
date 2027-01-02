@@ -52,6 +52,10 @@
     document.querySelectorAll("[data-ship]").forEach(function (el) {
       el.textContent = C.SHIP_WINDOW;
     });
+    // Lines that mention the ship date stay hidden while no date is set.
+    document.querySelectorAll("[data-ship-line]").forEach(function (el) {
+      el.hidden = !C.SHIP_WINDOW;
+    });
 
     // Order buttons go to /checkout/, tagged with the ad angle.
     document.querySelectorAll("[data-reserve]").forEach(function (el) {

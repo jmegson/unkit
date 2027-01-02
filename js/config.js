@@ -7,8 +7,11 @@ window.UNKIT = {
   STRIPE_LINK: "https://buy.stripe.com/00wdRb2SL5ls7yF5A00Ba00",
   // Meta Pixel ID (Events Manager > Data sources). Leave "" to disable.
   META_PIXEL_ID: "1844407480221777",
-  // Shown next to the Order button, e.g. "late February 2027".
-  SHIP_WINDOW: "by early March 2027",
+  // Ship date shown to buyers on every page, e.g. "by mid-February 2027".
+  // "" = no date anywhere. Only leave it blank if boxes can ship within 30 days
+  // of each order (FTC mail order rule). Also set SHIP_WINDOW in api/checkout.js,
+  // the live Payment Link invoice memo and the Stripe product name.
+  SHIP_WINDOW: "",
   PRICE: 89,
   // Email box on /checkout/ vs "free croutons for life" (see js/test.js).
   // "both" = everyone sees both. "split" = half see one, half see the other. "off" = neither.

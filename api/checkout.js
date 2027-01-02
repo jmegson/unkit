@@ -9,6 +9,8 @@
 // which stays on as the fallback. If the ship date or refund terms change,
 // update both.
 const STRIPE_VERSION = "2026-12-16.endive";
+// Ship date on the invoice, e.g. "by mid-February 2027". "" = no date. Same as js/config.js.
+const SHIP_WINDOW = "";
 const LIVE_PRICE = "price_1Ukc2VRxs04zuuExk9LG68Rk";
 const SANDBOX_PRICE = "price_1UkawTRsAkgVL1OWnQRgW0kr";
 
@@ -77,7 +79,7 @@ module.exports = async function (req, res) {
       billing_address_collection: "required",
       "shipping_address_collection[allowed_countries][0]": "US",
       "invoice_creation[enabled]": "true",
-      "invoice_creation[invoice_data][description]": "Ships by early March 2027. Fully refundable until it ships.",
+      "invoice_creation[invoice_data][description]": (SHIP_WINDOW ? "Ships " + SHIP_WINDOW + ". " : "") + "Fully refundable until it ships.",
       "custom_text[submit][message]": "Full refund anytime before it ships. Ships to the lower 48 states.",
       "branding_settings[background_color]": "#FFFCF5",
       "branding_settings[button_color]": "#1F4D3A",
